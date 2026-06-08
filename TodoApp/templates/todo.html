@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                Your Todos
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">list of Your Todos</h5>
+                <p class="card-text">You have {{ todos|length }} todos</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Complete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for todo in todos %}
+                        {% if todo.complete %}
+                            <tr class="pointer alert alert-success">
+                                <td>{{ todo.title }}</td>
+                                <td class="strike-through-td">{{ todo.description }}</td>
+                                <td>{{ todo.priority }}</td>
+                                <td>{{ todo.complete }}</td>
+                                <td>
+                                    <button onclick="window.location.href='/todos/edit-todo-page/{{ todo.id }}'" type="button" class="btn btn-info">Edit</button>
+                                    <!-- <button id="deleteButton" type="button" class="btn btn-danger">Delete</button> -->
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td>{{ todo.title }}</td>
+                                <td>{{ todo.description }}</td>
+                                <td>{{ todo.priority }}</td>
+                                <td>{{ todo.complete }}</td>
+                                <td>
+                                    <button onclick="window.location.href='/todos/edit-todo-page/{{ todo.id }}'" type="button" class="btn btn-info">Edit</button>
+                                    <!-- <button id="deleteButton" type="button" class="btn btn-danger">Delete</button> -->
+                                </td>
+                            </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <a href="/todos/add-todo-page" class="btn btn-primary">Add Todo</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
